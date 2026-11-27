@@ -1,8 +1,7 @@
 // ---- Edit the GitHub links here --------------------------------------------
 const REPOS = {
   aivc: "https://github.com/abhaygoudannavar/aiVC-engine",
-  // The Minetest project isn't on GitHub yet. Push it, then put its URL here.
-  minetest: "https://github.com/abhaygoudannavar/ai-village",
+  minetest: "https://github.com/abhaygoudannavar/AI-Minecraft",
 };
 // ----------------------------------------------------------------------------
 
