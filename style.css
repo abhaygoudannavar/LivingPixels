@@ -106,3 +106,12 @@ code {
 }
 .pipeline span { padding: 4px 10px; border-radius: 3px; background: color-mix(in srgb, var(--c) 16%, transparent); }
 .pipeline i { color: var(--c); font-style: normal; }
+
+/* ---------- how it works ---------- */
+.how { max-width: 1150px; margin: 30px auto; padding: 20px 16px; }
+.section-title { text-align: center; font: 18px var(--pixel); color: var(--yellow); margin-bottom: 30px; }
+.how-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 22px; }
+.how-item { padding: 22px; background: var(--card); border: 1px solid rgba(46, 230, 255, 0.3); border-radius: 6px; }
+.how-num { font: 22px var(--pixel); color: var(--cyan); }
+.how-item h3 { margin: 10px 0 6px; font-size: 22px; }
+.how-item p { margin: 0; color: var(--muted); }
