@@ -133,3 +133,7 @@ code {
 
 footer { text-align: center; padding: 30px 16px 50px; color: var(--muted); border-top: 1px solid rgba(255, 255, 255, 0.08); }
 footer .small { font-size: 14px; max-width: 760px; margin: 8px auto 0; opacity: 0.75; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
