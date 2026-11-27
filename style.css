@@ -66,4 +66,43 @@ body {
 .btn-green { --c: var(--green); }
 .btn-icon { font-size: 16px; }
 .btn-wide { width: 100%; margin-top: auto; }
+.game-card .pipeline { margin-bottom: 22px; }
 .btn.is-soon { opacity: 0.55; cursor: not-allowed; }
+
+/* ---------- game cards ---------- */
+main {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+  gap: 32px; max-width: 1150px; margin: 0 auto; padding: 40px 16px;
+}
+.game-card {
+  --c: var(--pink);
+  position: relative; display: flex; flex-direction: column; padding: 30px 28px; background: var(--card);
+  border: 2px solid color-mix(in srgb, var(--c) 60%, transparent); border-radius: 6px;
+  box-shadow: 0 0 30px color-mix(in srgb, var(--c) 18%, transparent);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.game-card:hover { transform: translateY(-6px); box-shadow: 0 0 46px color-mix(in srgb, var(--c) 35%, transparent); }
+.card-pink { --c: var(--pink); }
+.card-green { --c: var(--green); }
+.badge {
+  display: inline-block; font: 9px var(--pixel); padding: 6px 8px; color: var(--bg); background: var(--c);
+  border-radius: 2px; margin-bottom: 14px;
+}
+.game-card h2 { margin: 0; font: 22px/1.4 var(--pixel); color: var(--c); }
+.game-card h2 small { display: block; font: 600 16px var(--body); color: var(--muted); letter-spacing: 1px; }
+.subtitle { margin: 6px 0 16px; font-weight: 700; color: var(--text); }
+.game-card p { color: #cfcbef; }
+.features { list-style: none; padding: 0; margin: 18px 0; }
+.features li { display: flex; gap: 10px; margin: 8px 0; }
+.features span { color: var(--c); }
+code {
+  font: 15px ui-monospace, monospace; background: rgba(255, 255, 255, 0.08); padding: 1px 6px; border-radius: 3px;
+  color: var(--yellow);
+}
+.pipeline {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 14px; margin-top: 8px;
+  background: rgba(0, 0, 0, 0.35); border: 1px dashed color-mix(in srgb, var(--c) 50%, transparent); border-radius: 4px;
+  font-weight: 700; font-size: 16px;
+}
+.pipeline span { padding: 4px 10px; border-radius: 3px; background: color-mix(in srgb, var(--c) 16%, transparent); }
+.pipeline i { color: var(--c); font-style: normal; }
