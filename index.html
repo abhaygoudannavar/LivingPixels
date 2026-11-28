@@ -3,118 +3,314 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DisplayG — AI that brings game worlds to life</title>
-  <meta name="description" content="DisplayG: AI-powered NPCs and autonomous AI players, shown in two games — aiVC Engine and AI Village for Minetest.">
+  <title>Living Pixels | AI that brings game worlds to life</title>
+  <meta name="description" content="Living Pixels: AI NPCs you can talk to and autonomous AI players in two games, aiVC Engine and AI Minecraft.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Press+Start+2P&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="scanlines" aria-hidden="true"></div>
-  <canvas id="stars" aria-hidden="true"></canvas>
-
-  <header class="hero">
-    <p class="press-start">&gt; PRESS START_</p>
-    <h1 class="tagline">AI that brings game worlds to life.</h1>
-    <p class="lead">
-      NPCs that listen, think and talk back. Villagers with real jobs. AI players that live in the
-      world on their own. Two games, one idea: <strong>characters powered by AI</strong>.
-    </p>
-    <nav class="hero-buttons" aria-label="Projects">
-      <a class="btn btn-pink" data-repo="aivc" href="#" target="_blank" rel="noopener">
-        <span class="btn-icon" aria-hidden="true">🎙</span> aiVC Engine on GitHub
-      </a>
-      <a class="btn btn-green" data-repo="minetest" href="#" target="_blank" rel="noopener">
-        <span class="btn-icon" aria-hidden="true">⛏</span> AI Village on GitHub
-      </a>
-    </nav>
-    <a class="scroll-hint" href="#games">▼ SELECT GAME ▼</a>
+  <!-- ================= NAV ================= -->
+  <header class="nav">
+    <a class="logo" href="#top" aria-label="Living Pixels home">
+      <span class="logo-mark" data-sprite="logo" aria-hidden="true"></span>
+      <span>Living Pixels</span>
+    </a>
   </header>
 
-  <main id="games">
-    <!-- ================= aiVC Engine ================= -->
-    <article class="game-card card-pink">
-      <div class="card-head">
-        <span class="badge">PLAYER 1</span>
-        <h2>aiVC Engine</h2>
-        <p class="subtitle">Talk to anyone in 1986 Vice City — with your voice.</p>
+  <main id="top">
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="meta-row mono">
+        <span>[ AI × game worlds ]</span>
+        <span>2026</span>
       </div>
-      <p>
-        Built on a fan re-implementation of the Vice City engine. Walk up to any pedestrian, hold a key
-        and <strong>speak into your microphone</strong>. The NPC understands you, thinks about who they
-        are, and <strong>answers out loud</strong> in their own voice — every conversation is unique.
+      <h1 class="display">AI that brings <em>game worlds</em> to life.</h1>
+      <p class="hero-sub">
+        NPCs that listen and talk back. AI players that mine, craft and build on their own.
+        Two games, one idea: <strong>characters powered by AI</strong>.
       </p>
-      <ul class="features">
-        <li><span>◆</span> Voice in, voice out: speech-to-text → AI reply → neural voice</li>
-        <li><span>◆</span> NPCs know who they are: cops, gang members, medics, tourists, lifeguards…</li>
-        <li><span>◆</span> 17 hand-made personalities with their own voices and attitudes</li>
-        <li><span>◆</span> Stays in the world: 1986 Vice City places, people and rumours</li>
-      </ul>
-      <div class="pipeline" aria-label="How a conversation works">
-        <span>🎙 Your voice</span><i>→</i><span>Whisper</span><i>→</i><span>LLM</span><i>→</i><span>🔊 NPC voice</span>
+      <div class="hero-stickers">
+        <span class="logo-sticker hs-aivc" data-logo="aivc" data-alt="aiVC Engine sticker logo" data-eager></span>
+        <span class="logo-sticker hs-minecraft" data-logo="minecraft" data-alt="AI Minecraft sticker logo" data-eager></span>
       </div>
-      <a class="btn btn-pink btn-wide" data-repo="aivc" href="#" target="_blank" rel="noopener">View aiVC Engine on GitHub ↗</a>
-    </article>
+      <div class="marquee strip" aria-label="Moments from both games">
+        <div class="marquee-track" id="strip"></div>
+      </div>
+    </section>
 
-    <!-- ================= AI Village ================= -->
-    <article class="game-card card-green">
-      <div class="card-head">
-        <span class="badge">PLAYER 2</span>
-        <h2>AI Village <small>for Minetest</small></h2>
-        <p class="subtitle">A blocky world where AI characters live their own lives.</p>
+    <!-- ================= TICKER ================= -->
+    <section class="ticker" aria-label="Highlights">
+      <div class="marquee ticker-row ticker-accent">
+        <div class="marquee-track">
+          <span>wood → stone pickaxe → iron → steel tools → hut</span><i>✦</i>
+          <span>“Cody, bring me 4 planks.” → “Done!”</span><i>✦</i>
+          <span>hold <b>T</b> and talk to anyone</span><i>✦</i>
+          <span>3 AI models, side by side</span><i>✦</i>
+          <span>17 personalities, 17 voices</span><i>✦</i>
+        </div>
       </div>
-      <p>
-        Inspired by NVIDIA's <em>Voyager</em> research. Three AI players — each running on a different AI
-        model — explore, mine, craft and build <strong>on their own</strong>, talk to each other, help each
-        other and take your orders. Next door, villagers go about their daily work and chat with you.
-      </p>
-      <ul class="features">
-        <li><span>◆</span> 3 autonomous AI players: wood → pickaxes → iron → steel tools → huts</li>
-        <li><span>◆</span> They plan, check their own success, learn reusable skills and team up</li>
-        <li><span>◆</span> Give orders in chat: <code>Cody, bring me 4 planks</code> → “Done!”</li>
-        <li><span>◆</span> Villagers with jobs: farmer, blacksmith, librarian, baker, guard</li>
-        <li><span>◆</span> Live dashboard showing what every AI is thinking</li>
-      </ul>
-      <div class="pipeline" aria-label="How an AI player thinks">
-        <span>👀 Observe</span><i>→</i><span>Pick task</span><i>→</i><span>Plan &amp; act</span><i>→</i><span>✔ Verify &amp; learn</span>
+      <div class="marquee ticker-row ticker-ink reverse">
+        <div class="marquee-track">
+          <span>Old Tom farms</span><i>■</i>
+          <span>Greta works the forge</span><i>■</i>
+          <span>Professor Elm reads</span><i>■</i>
+          <span>Captain Rhea patrols</span><i>■</i>
+          <span>Milo bakes</span><i>■</i>
+          <span>cops know they're cops</span><i>■</i>
+          <span>lifeguards talk about the beach</span><i>■</i>
+        </div>
       </div>
-      <a class="btn btn-green btn-wide" data-repo="minetest" href="#" target="_blank" rel="noopener">View AI Village on GitHub ↗</a>
-    </article>
+    </section>
+
+    <!-- ================= INDEX ================= -->
+    <section class="index wrap" aria-label="Select game">
+      <div class="meta-row mono"><span>[ select game ]</span><span>02 games · 01 idea</span></div>
+      <ol class="index-list">
+        <li>
+          <a href="#game-aivc">
+            <span class="num mono">(01)</span>
+            <span class="roll"><span>aiVC Engine</span><span aria-hidden="true">aiVC Engine</span></span>
+            <span class="logo-sticker peek" data-logo="aivc"></span>
+            <span class="desc mono">Voice NPCs · 1986 Vice City</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <div class="drift" aria-hidden="true"></div>
+        </li>
+        <li>
+          <a href="#game-minetest">
+            <span class="num mono">(02)</span>
+            <span class="roll"><span>AI Minecraft</span><span aria-hidden="true">AI Minecraft</span></span>
+            <span class="logo-sticker peek" data-logo="minecraft"></span>
+            <span class="desc mono">Autonomous AI players · Minetest</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <div class="drift" aria-hidden="true"></div>
+        </li>
+        <li>
+          <a href="#how">
+            <span class="num mono">(03)</span>
+            <span class="roll"><span>How it works</span><span aria-hidden="true">How it works</span></span>
+            <span class="desc mono">See → think → act</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <div class="drift" aria-hidden="true"></div>
+        </li>
+        <li>
+          <a href="#play">
+            <span class="num mono">(04)</span>
+            <span class="roll"><span>Play it yourself</span><span aria-hidden="true">Play it yourself</span></span>
+            <span class="desc mono">Clone · build · run</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <div class="drift" aria-hidden="true"></div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ================= GAMES (pinned horizontal gallery) ================= -->
+    <section class="gallery" id="work" aria-label="The games">
+      <div class="gallery-sticky">
+        <div class="gallery-track">
+          <div class="panel panel-intro">
+            <div class="meta-row mono"><span>[ the games ]</span><span class="scroll-cue">scroll →</span></div>
+            <h2 class="display">Two games.<br><em>One idea.</em></h2>
+            <p>Every character gets a personality, a memory and a voice. Pick a cartridge.</p>
+          </div>
+
+          <!-- aiVC Engine -->
+          <article class="panel game" id="game-aivc" style="--c: var(--vice)">
+            <span class="logo-sticker slap" data-logo="aivc"></span>
+            <div class="media" data-video="aivc">
+              <div class="placeholder">
+                <span class="ph-sprite" data-sprite="mic" aria-hidden="true"></span>
+                <span class="pixel">DEMO LOADING_</span>
+                <span class="mono">[ demo video coming soon ]</span>
+              </div>
+            </div>
+            <div class="info">
+              <span class="badge">PLAYER 1</span>
+              <h2>aiVC Engine</h2>
+              <p class="subtitle">Talk to anyone in 1986 Vice City with your voice.</p>
+              <p>Walk up to any pedestrian, hold <kbd>T</kbd> and speak. The NPC stops, turns to you and
+                <strong>answers out loud</strong>, in character and in their own voice.</p>
+              <ul class="features">
+                <li>Every NPC knows its role: cops, gangs, medics, lifeguards, tourists</li>
+                <li>17 civilian personalities with matching voices</li>
+                <li>Same NPC, same name and voice for the whole session</li>
+              </ul>
+              <div class="actions">
+                <a class="btn btn-ink" data-repo="aivc" href="#" target="_blank" rel="noopener">View on GitHub ↗</a>
+                <a class="btn btn-line" href="#play">Setup guide</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- AI Minecraft -->
+          <article class="panel game" id="game-minetest" style="--c: var(--grass)">
+            <span class="logo-sticker slap" data-logo="minecraft"></span>
+            <div class="media" data-video="minetest">
+              <div class="placeholder">
+                <span class="ph-sprite" data-sprite="grass" aria-hidden="true"></span>
+                <span class="pixel">DEMO LOADING_</span>
+                <span class="mono">[ demo video coming soon ]</span>
+              </div>
+            </div>
+            <div class="info">
+              <span class="badge">PLAYER 2</span>
+              <h2>AI Minecraft</h2>
+              <p class="subtitle">A blocky world where AI characters live their own lives.</p>
+              <p>Three AI players, Aria, Bex and Cody, each run on a different model. They choose their own goals,
+                mine, craft and build, <strong>take your orders</strong> and help each other. Next door, villagers do their daily jobs.</p>
+              <ul class="features">
+                <li>Voyager-style loop: plan, act, verify, learn reusable skills</li>
+                <li>Order them in chat: <code>Cody, bring me 4 planks</code></li>
+                <li>Live dashboard of what every AI is thinking</li>
+              </ul>
+              <div class="actions">
+                <a class="btn btn-ink" data-repo="minetest" href="#" target="_blank" rel="noopener">View on GitHub ↗</a>
+                <a class="btn btn-line" href="#play">Setup guide</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section class="how wrap" id="how">
+      <div class="meta-row mono"><span>[ how it works ]</span><span>same brain, two worlds</span></div>
+      <h2 class="display display-md">The game sees. The AI thinks. <em>The character acts.</em></h2>
+      <div class="how-grid">
+        <div class="how-col reveal" style="--d: 0s">
+          <span class="num mono">(01)</span>
+          <h3>The game sees</h3>
+          <p>The game sends what a character knows: who it is, where it is, what's around it and what was just said.</p>
+        </div>
+        <div class="how-col reveal" style="--d: .12s">
+          <span class="num mono">(02)</span>
+          <h3>The AI brain thinks</h3>
+          <p>A Python service gives each character a personality, memory and goals, and asks fast, free AI models what to do.</p>
+        </div>
+        <div class="how-col reveal" style="--d: .24s">
+          <span class="num mono">(03)</span>
+          <h3>The character acts</h3>
+          <p>It speaks, answers in chat or performs safe in-game actions. The AI never runs its own code inside the game.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STATS ================= -->
+    <section class="stats wrap" aria-label="Numbers">
+      <div><b>2</b><span class="mono">games</span></div>
+      <div><b>3</b><span class="mono">AI models side by side</span></div>
+      <div><b>25+</b><span class="mono">AI characters</span></div>
+      <div><b>$0</b><span class="mono">running cost (free tiers)</span></div>
+    </section>
+
+    <!-- ================= PLAY IT YOURSELF ================= -->
+    <section class="play wrap" id="play">
+      <div class="meta-row mono"><span>[ play it yourself ]</span><span>clone · build · run</span></div>
+      <h2 class="display display-md">Run it on <em>your</em> machine.</h2>
+      <div class="play-grid">
+        <article class="setup" style="--c: var(--vice)">
+          <span class="logo-sticker corner" data-logo="aivc"></span>
+          <header>
+            <span class="badge">PLAYER 1</span>
+            <h3>aiVC Engine</h3>
+            <p class="tag mono">[ bring your own copy ]</p>
+          </header>
+          <p class="note">You need your own legitimate copy of <strong>GTA Vice City (PC)</strong>. The game's models,
+            textures and audio aren't included and can't be shared. This project contains only the engine code and the AI backend.</p>
+          <ol class="steps">
+            <li>
+              <b>Clone the engine</b>
+              <pre><code>git clone https://github.com/abhaygoudannavar/aiVC-engine.git
+cd aiVC-engine</code></pre>
+            </li>
+            <li>
+              <b>Build it</b> <span class="mono small">(Linux or WSL)</span>
+              <pre><code>mkdir -p build &amp;&amp; cd build
+cmake .. &amp;&amp; cmake --build . --parallel</code></pre>
+            </li>
+            <li><b>Start the AI backend</b> with a free <a href="https://console.groq.com/keys" target="_blank" rel="noopener">Groq API key</a>.</li>
+            <li><b>Add your game files</b>, run <code>build/src/reVC</code>, walk up to someone and hold <kbd>T</kbd>.</li>
+          </ol>
+          <a class="btn btn-ink" data-repo="aivc" data-hash="#setup" href="#" target="_blank" rel="noopener">Full setup guide ↗</a>
+        </article>
+
+        <article class="setup" style="--c: var(--grass)">
+          <span class="logo-sticker corner" data-logo="minecraft"></span>
+          <header>
+            <span class="badge">PLAYER 2</span>
+            <h3>AI Minecraft</h3>
+            <p class="tag mono">[ free &amp; open source ]</p>
+          </header>
+          <p class="note">Runs on <strong>Minetest 5.6</strong> with minetest_game, a free and open-source voxel game.
+            Everything else is in the repo.</p>
+          <ol class="steps">
+            <li>
+              <b>Clone the project</b>
+              <pre><code>git clone https://github.com/abhaygoudannavar/AI-Minecraft.git
+cd AI-Minecraft
+ln -s "$PWD/mods/aicraft" ~/.minetest/mods/aicraft</code></pre>
+            </li>
+            <li>
+              <b>Set up the AI brain</b>
+              <pre><code>cd ai_brain
+python3 -m venv venv &amp;&amp; venv/bin/pip install -r requirements.txt
+cp .env.example .env   # add your GROQ_API_KEY</code></pre>
+            </li>
+            <li>
+              <b>Make the world and play</b>
+              <pre><code>cd .. &amp;&amp; tools/make_demo_world.sh
+./play_demo.sh</code></pre>
+            </li>
+            <li>Open the live dashboard at <code>localhost:8100</code> and say <code>Cody, follow me</code>.</li>
+          </ol>
+          <a class="btn btn-ink" data-repo="minetest" href="#" target="_blank" rel="noopener">Full setup guide ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="cta">
+      <span class="sticker s1" data-sprite="pickaxe" aria-hidden="true"></span>
+      <span class="sticker s2" data-sprite="palm" aria-hidden="true"></span>
+      <span class="sticker s3" data-sprite="mic" aria-hidden="true"></span>
+      <span class="sticker s4" data-sprite="grass" aria-hidden="true"></span>
+      <span class="sticker s5" data-sprite="cassette" aria-hidden="true"></span>
+      <span class="sticker s6" data-sprite="head" aria-hidden="true"></span>
+      <p class="mono">[ your next save file starts here ]</p>
+      <h2 class="display">Let's make worlds worth <em>talking</em> to.</h2>
+      <div class="actions center">
+        <a class="btn btn-accent" data-repo="aivc" href="#" target="_blank" rel="noopener">aiVC Engine ↗</a>
+        <a class="btn btn-ink" data-repo="minetest" href="#" target="_blank" rel="noopener">AI Minecraft ↗</a>
+      </div>
+    </section>
+
+    <!-- ================= TECH MARQUEE ================= -->
+    <section class="marquee tech" aria-label="Built with">
+      <div class="marquee-track">
+        <span>reVC</span><span>OpenAL</span><span>faster-whisper</span><span>Groq</span><span>edge-tts</span>
+        <span>FastAPI</span><span>Python</span><span>Minetest</span><span>Lua</span><span>Voyager-style agents</span>
+      </div>
+    </section>
   </main>
 
-  <section class="how">
-    <h2 class="section-title">HOW IT WORKS</h2>
-    <div class="how-grid">
-      <div class="how-item">
-        <div class="how-num">01</div>
-        <h3>The game sees</h3>
-        <p>The game sends what a character knows: who it is, where it is, what's around it, what was said.</p>
-      </div>
-      <div class="how-item">
-        <div class="how-num">02</div>
-        <h3>The AI brain thinks</h3>
-        <p>A Python service gives each character a personality, memory and goals, and asks fast, free AI models what to do.</p>
-      </div>
-      <div class="how-item">
-        <div class="how-num">03</div>
-        <h3>The character acts</h3>
-        <p>It speaks, replies in chat, or carries out safe in-game actions — the AI never runs its own code inside the game.</p>
-      </div>
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="wordmark" aria-hidden="true">Living Pixels</div>
+    <div class="meta-row mono">
+      <span>[ AI × game worlds ]</span>
+      <span>Abhay Goudannavar &amp; Suhaan Raqeeb Kavas</span>
+      <span>2026</span>
     </div>
-  </section>
-
-  <section class="stats" aria-label="Highlights">
-    <div><b>2</b><span>games</span></div>
-    <div><b>3</b><span>AI models side by side</span></div>
-    <div><b>25+</b><span>AI characters</span></div>
-    <div><b>$0</b><span>running cost (free tiers)</span></div>
-  </section>
-
-  <footer>
-    <p>DISPLAYG · built with Python, FastAPI, Groq, Whisper, Lua and a lot of coffee.</p>
-    <p class="small">aiVC Engine is a fan research project on a community re-implementation of Vice City and is not affiliated with Rockstar Games.
-      AI Village runs on Minetest, an open-source voxel game. Agents inspired by Voyager (Wang et al., 2023).</p>
+    <p class="small">aiVC Engine is a fan research project built on reVC, a community re-implementation of the Vice City engine.
+      It is not affiliated with or endorsed by Rockstar Games or Take-Two Interactive, and it includes no game assets.
+      AI Minecraft is a fan project that runs on Minetest, an open-source voxel game, and is not affiliated with Mojang or Microsoft.
+      AI players are inspired by Voyager (Wang et al., 2023).</p>
   </footer>
 
   <script src="script.js"></script>
