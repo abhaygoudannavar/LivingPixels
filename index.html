@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -100,8 +101,8 @@
         <li>
           <a href="#play">
             <span class="num mono">(04)</span>
-            <span class="roll"><span>Play it yourself</span><span aria-hidden="true">Play it yourself</span></span>
-            <span class="desc mono">Clone · build · run</span>
+            <span class="roll"><span>Download &amp; play</span><span aria-hidden="true">Download &amp; play</span></span>
+            <span class="desc mono">Guide · download · free key</span>
             <span class="arrow" aria-hidden="true">→</span>
           </a>
           <div class="drift" aria-hidden="true"></div>
@@ -142,7 +143,7 @@
               </ul>
               <div class="actions">
                 <a class="btn btn-ink" data-repo="aivc" href="#" target="_blank" rel="noopener">View on GitHub ↗</a>
-                <a class="btn btn-line" href="#play">Setup guide</a>
+                <a class="btn btn-line" href="#play">Download &amp; play</a>
               </div>
             </div>
           </article>
@@ -170,7 +171,7 @@
               </ul>
               <div class="actions">
                 <a class="btn btn-ink" data-repo="minetest" href="#" target="_blank" rel="noopener">View on GitHub ↗</a>
-                <a class="btn btn-line" href="#play">Setup guide</a>
+                <a class="btn btn-line" href="#play">Download &amp; play</a>
               </div>
             </div>
           </article>
@@ -211,33 +212,26 @@
 
     <!-- ================= PLAY IT YOURSELF ================= -->
     <section class="play wrap" id="play">
-      <div class="meta-row mono"><span>[ play it yourself ]</span><span>clone · build · run</span></div>
-      <h2 class="display display-md">Run it on <em>your</em> machine.</h2>
+      <div class="meta-row mono"><span>[ download &amp; play ]</span><span>free · one key for both games</span></div>
+      <h2 class="display display-md">Download and <em>play.</em></h2>
       <div class="play-grid">
         <article class="setup" style="--c: var(--vice)">
           <span class="logo-sticker corner" data-logo="aivc"></span>
           <header>
             <span class="badge">PLAYER 1</span>
             <h3>aiVC Engine</h3>
-            <p class="tag mono">[ bring your own copy ]</p>
+            <p class="tag mono">[ Windows · needs your own GTA Vice City ]</p>
           </header>
-          <p class="note">You need your own legitimate copy of <strong>GTA Vice City (PC)</strong>. The game's models,
-            textures and audio aren't included and can't be shared. This project contains only the engine code and the AI backend.</p>
           <ol class="steps">
-            <li>
-              <b>Clone the engine</b>
-              <pre><code>git clone https://github.com/abhaygoudannavar/aiVC-engine.git
-cd aiVC-engine</code></pre>
-            </li>
-            <li>
-              <b>Build it</b> <span class="mono small">(Linux or WSL)</span>
-              <pre><code>mkdir -p build &amp;&amp; cd build
-cmake .. &amp;&amp; cmake --build . --parallel</code></pre>
-            </li>
-            <li><b>Start the AI backend</b> with a free <a href="https://console.groq.com/keys" target="_blank" rel="noopener">Groq API key</a>.</li>
-            <li><b>Add your game files</b>, run <code>build/src/reVC</code>, walk up to someone and hold <kbd>T</kbd>.</li>
+            <li>Download the zip below and make a copy of your GTA Vice City folder.</li>
+            <li>Unzip aiVC into the copy and say <em>Yes</em> to replacing files.</li>
+            <li>Double-click <code>Play aiVC</code> and paste your free key.</li>
+            <li>Walk up to anyone, hold <kbd>T</kbd> and talk.</li>
           </ol>
-          <a class="btn btn-ink" data-repo="aivc" data-hash="#setup" href="#" target="_blank" rel="noopener">Full setup guide ↗</a>
+          <div class="downloads">
+            <a class="btn btn-accent" href="#" data-download="aiVC-Windows.zip" download>Download for Windows · 8 MB</a>
+            <a class="dl-alt mono" href="#" data-download="aiVC-linux.zip" download>Linux · 19 MB</a>
+          </div>
         </article>
 
         <article class="setup" style="--c: var(--grass)">
@@ -245,33 +239,102 @@ cmake .. &amp;&amp; cmake --build . --parallel</code></pre>
           <header>
             <span class="badge">PLAYER 2</span>
             <h3>AI Minecraft</h3>
-            <p class="tag mono">[ free &amp; open source ]</p>
+            <p class="tag mono">[ Windows · everything included ]</p>
           </header>
-          <p class="note">Runs on <strong>Minetest 5.6</strong> with minetest_game, a free and open-source voxel game.
-            Everything else is in the repo.</p>
+          <ol class="steps">
+            <li>Download the zip below and unzip it anywhere, like your Desktop.</li>
+            <li>Double-click <code>Play AI Minecraft</code>.</li>
+            <li>Paste your free key in the window that opens.</li>
+            <li>Press <kbd>T</kbd> and type <code>Cody, follow me</code>.</li>
+          </ol>
+          <div class="downloads">
+            <a class="btn btn-accent" href="#" data-download="AI-Minecraft-Windows.zip" download>Download for Windows · 21 MB</a>
+            <a class="dl-alt mono" href="#" data-download="AI-Minecraft-mod.zip" download>Mac / Linux mod</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="free-key" id="free-key">
+        <div class="free-key-text">
+          <h3>Get your free key</h3>
+          <p>One key works in both games. Paste it when the game asks.</p>
+        </div>
+        <div class="free-key-action">
+          <button class="btn btn-accent" type="button" id="get-key">Get my free key</button>
+          <div class="key-out" id="key-out" hidden>
+            <code id="key-value"></code>
+            <button class="btn btn-ink" type="button" id="copy-key">Copy</button>
+          </div>
+          <p class="key-msg" id="key-msg" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FOR DEVELOPERS ================= -->
+    <section class="devs wrap" id="developers">
+      <div class="meta-row mono"><span>[ for developers &amp; contributors ]</span><span>open source · linux or wsl</span></div>
+      <div class="dev-head">
+        <h2 class="display display-md">Build it <em>yourself.</em></h2>
+        <p class="section-sub">Both games are open source. Set them up on your own PC, run the AI with a free
+          <a href="https://console.groq.com/keys" target="_blank" rel="noopener">Groq key</a> and send us a pull request.</p>
+      </div>
+      <div class="play-grid">
+        <article class="setup dev-card" style="--c: var(--vice)">
+          <header>
+            <span class="badge">aiVC ENGINE</span>
+            <p class="tag mono">[ C++ engine · Python AI backend ]</p>
+          </header>
           <ol class="steps">
             <li>
-              <b>Clone the project</b>
-              <pre><code>git clone https://github.com/abhaygoudannavar/AI-Minecraft.git
+              <b>Clone and build</b>
+              <pre><code>git clone --recursive \
+  https://github.com/abhaygoudannavar/aiVC-engine.git
+cd aiVC-engine &amp;&amp; mkdir build &amp;&amp; cd build
+cmake .. &amp;&amp; cmake --build . --parallel</code></pre>
+            </li>
+            <li><b>Start the AI</b><br>Set up <code>ai_backend</code> with your Groq key and run it.</li>
+            <li><b>Play</b><br>Run <code>build/src/reVC</code> from your own GTA Vice City folder.</li>
+          </ol>
+          <a class="btn btn-line" data-repo="aivc" data-hash="#build-it-yourself-developers" href="#" target="_blank" rel="noopener">Full guide on GitHub ↗</a>
+        </article>
+
+        <article class="setup dev-card" style="--c: var(--grass)">
+          <header>
+            <span class="badge">AI MINECRAFT</span>
+            <p class="tag mono">[ Lua mod · Python AI brain ]</p>
+          </header>
+          <ol class="steps">
+            <li>
+              <b>Clone and add the mod</b>
+              <pre><code>git clone \
+  https://github.com/abhaygoudannavar/AI-Minecraft.git
 cd AI-Minecraft
 ln -s "$PWD/mods/aicraft" ~/.minetest/mods/aicraft</code></pre>
             </li>
             <li>
               <b>Set up the AI brain</b>
-              <pre><code>cd ai_brain
-python3 -m venv venv &amp;&amp; venv/bin/pip install -r requirements.txt
+              <pre><code>cd ai_brain &amp;&amp; python3 -m venv venv
+venv/bin/pip install -r requirements.txt
 cp .env.example .env   # add your GROQ_API_KEY</code></pre>
             </li>
-            <li>
-              <b>Make the world and play</b>
-              <pre><code>cd .. &amp;&amp; tools/make_demo_world.sh
-./play_demo.sh</code></pre>
-            </li>
-            <li>Open the live dashboard at <code>localhost:8100</code> and say <code>Cody, follow me</code>.</li>
+            <li><b>Play</b><br>Run <code>./play_demo.sh</code> and say <code>Cody, follow me</code>.</li>
           </ol>
-          <a class="btn btn-ink" data-repo="minetest" href="#" target="_blank" rel="noopener">Full setup guide ↗</a>
+          <a class="btn btn-line" data-repo="minetest" data-hash="#run-it-on-your-own-machine" href="#" target="_blank" rel="noopener">Full guide on GitHub ↗</a>
         </article>
       </div>
+    </section>
+
+    <!-- ================= WHAT WE DID (blog) ================= -->
+    <section class="story wrap" id="story">
+      <a class="blog-card" href="https://medium.com/@abhaysgoudnvr/one-hour-alone-what-three-ai-players-did-in-ai-minecraft-082370540926" target="_blank" rel="noopener">
+        <span class="badge">BLOG</span>
+        <span class="blog-body">
+          <span class="blog-title">One hour alone: what three AI players did in AI Minecraft</span>
+          <span class="blog-text">We left Aria, Bex and Cody to play by themselves for an hour, with nobody giving orders.
+            They planned, failed, retried and helped each other: 463 actions that worked, 38 skills learned and zero crashes.</span>
+          <span class="blog-meta mono">Read it on Medium ↗</span>
+        </span>
+      </a>
     </section>
 
     <!-- ================= CTA ================= -->
@@ -304,7 +367,7 @@ cp .env.example .env   # add your GROQ_API_KEY</code></pre>
     <div class="wordmark" aria-hidden="true">Living Pixels</div>
     <div class="meta-row mono">
       <span>[ AI × game worlds ]</span>
-      <span>Abhay Goudannavar &amp; Suhaan Raqeeb Kavas</span>
+      <span>Abhay Goudannavar &amp; Suhaan Raqeeb Khavas</span>
       <span>2026</span>
     </div>
     <p class="small">aiVC Engine is a fan research project built on reVC, a community re-implementation of the Vice City engine.

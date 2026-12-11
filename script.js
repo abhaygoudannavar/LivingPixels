@@ -4,6 +4,9 @@ const REPOS = {
   minetest: "https://github.com/abhaygoudannavar/AI-Minecraft",
 };
 
+// ---- Living Pixels AI server: free keys and the game downloads come from here ----
+const AI_SERVER = "https://65-20-76-10.sslip.io";
+
 // ---- Demo videos: paste a link to show it (leave "" for the placeholder) ----
 // Works with YouTube, Vimeo, Google Drive share links, or a direct .mp4/.webm file.
 // Videos have no sound and loop forever. POSTERS is the still shown while a file loads.
@@ -19,6 +22,58 @@ const POSTERS = {
 
 document.documentElement.classList.add("js");
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// ---------- Download buttons ----------
+document.querySelectorAll("[data-download]").forEach((a) => {
+  a.href = AI_SERVER + "/downloads/" + a.dataset.download;
+});
+
+// ---------- Free key ----------
+(() => {
+  const getBtn = document.getElementById("get-key");
+  if (!getBtn) return;
+  const out = document.getElementById("key-out");
+  const value = document.getElementById("key-value");
+  const copyBtn = document.getElementById("copy-key");
+  const msg = document.getElementById("key-msg");
+  const STORE = "lp-free-key";
+
+  const show = (key, note) => {
+    value.textContent = key;
+    out.hidden = false;
+    getBtn.hidden = true;
+    msg.textContent = note;
+  };
+  const saved = localStorage.getItem(STORE);
+  if (saved) show(saved, "Your key from earlier. Paste it into the game when it asks.");
+
+  getBtn.addEventListener("click", async () => {
+    getBtn.disabled = true;
+    msg.textContent = "Making your key…";
+    try {
+      const res = await fetch(AI_SERVER + "/v1/keys/free", { method: "POST" });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.key) throw new Error(data.error || "The server didn't answer. Please try again.");
+      localStorage.setItem(STORE, data.key);
+      show(data.key, "Done! Copy it now: it's shown only once (this browser remembers it for you).");
+    } catch (err) {
+      msg.textContent = err.message === "Failed to fetch"
+        ? "Couldn't reach the server. Check your internet and try again." : err.message;
+      getBtn.disabled = false;
+    }
+  });
+
+  copyBtn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(value.textContent);
+      copyBtn.textContent = "Copied!";
+    } catch {
+      getSelection().selectAllChildren(value);
+      copyBtn.textContent = "Press Ctrl+C";
+    }
+    setTimeout(() => (copyBtn.textContent = "Copy"), 1800);
+  });
+})();
 
 // ---------- GitHub links ----------
 document.querySelectorAll("[data-repo]").forEach((a) => {
@@ -213,7 +268,9 @@ document.querySelectorAll("[data-video]").forEach((slot) => {
 const gallery = document.querySelector(".gallery");
 const track = gallery.querySelector(".gallery-track");
 const panels = [...gallery.querySelectorAll(".game")];
+const sticky = gallery.querySelector(".gallery-sticky");
 let pinned = false;
+let stickyTop = 0;
 let distance = 0;
 const navH = () => document.querySelector(".nav").offsetHeight;
 
@@ -221,10 +278,19 @@ function layoutGallery() {
   pinned = innerWidth >= 900 && innerHeight >= 620;
   gallery.classList.toggle("is-stacked", !pinned);
   if (pinned) {
+    // Pin only as tall as the cards (not the whole screen), centred below the nav,
+    // so no empty band is left above or below the games.
+    const room = innerHeight - navH();
+    const h = Math.min(room, Math.max(...[...track.children].map((el) => el.offsetHeight)) + 48);
+    stickyTop = navH() + Math.max(0, (room - h) / 2);
+    sticky.style.height = `${h}px`;
+    sticky.style.top = `${stickyTop}px`;
     distance = Math.max(0, track.scrollWidth - innerWidth);
-    gallery.style.height = `${innerHeight - navH() + distance}px`;
+    gallery.style.height = `${h + distance}px`;
   } else {
     gallery.style.height = "";
+    sticky.style.height = "";
+    sticky.style.top = "";
     track.style.transform = "";
   }
   onScroll();
@@ -233,7 +299,7 @@ function layoutGallery() {
 function onScroll() {
   if (pinned) {
     const top = gallery.getBoundingClientRect().top;
-    const p = distance > 0 ? Math.min(1, Math.max(0, (navH() - top) / distance)) : 0;
+    const p = distance > 0 ? Math.min(1, Math.max(0, (stickyTop - top) / distance)) : 0;
     track.style.transform = `translate3d(${-p * distance}px,0,0)`;
   }
   // The panel closest to the centre of the screen is "on": full colour, video playing.
@@ -267,7 +333,10 @@ layoutGallery();
 // ---------- Column wipe-in on scroll ----------
 const io = new IntersectionObserver((entries) => {
   entries.forEach((e) => {
-    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    if (!e.isIntersecting) return;
+    e.target.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
+    io.unobserve(e.target);
   });
-}, { threshold: 0.25 });
-document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+}, { threshold: 0.15 });
+// Watch each block's parent: a block hidden by clip-path never counts as visible itself.
+new Set([...document.querySelectorAll(".reveal")].map((el) => el.parentElement)).forEach((el) => io.observe(el));

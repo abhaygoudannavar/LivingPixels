@@ -7,7 +7,7 @@
 | **aiVC Engine** | Talk to any pedestrian in 1986 Vice City with your own voice. The NPC understands you, stays in character and answers out loud in its own voice. | [aiVC-engine](https://github.com/abhaygoudannavar/aiVC-engine) |
 | **AI Minecraft** | Three autonomous AI players (Aria, Bex and Cody, each on a different model) mine, craft, build and take your orders, next to a village of AI villagers with daily jobs. Runs on Minetest. | [AI-Minecraft](https://github.com/abhaygoudannavar/AI-Minecraft) |
 
-Made by Abhay Goudannavar and Suhaan Raqeeb Kavas.
+Made by Abhay Goudannavar and Suhaan Raqeeb Khavas.
 
 ## Run the website locally
 
